@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   NETAALLEM — DESIGN SYSTEM
+   Cinematic dark / luminous teal / Arabic-first RTL
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Primary — luminous teal */
+    --c-primary-50: #ecfeff;
+    --c-primary-100: #cffafe;
+    --c-primary-200: #a5f3fc;
+    --c-primary-300: #67e8f9;
+    --c-primary-400: #22d3ee;
+    --c-primary-500: #06b6d4;
+    --c-primary-600: #0891b2;
+    --c-primary-700: #0e7490;
+    /* RGB triplets so components can build rgba() glows that automatically
+       follow the active page theme (see .theme-* overrides below). */
+    --c-primary-rgb: 34, 211, 238;
+    --c-primary-soft-rgb: 103, 232, 249;
+
+    /* Accent — warm amber for human/emotional contrast */
+    --c-accent-300: #fcd34d;
+    --c-accent-400: #fbbf24;
+    --c-accent-500: #f59e0b;
+
+    /* Secondary — soft violet-edge blue (not purple) */
+    --c-secondary-300: #93c5fd;
+    --c-secondary-400: #60a5fa;
+    --c-secondary-500: #3b82f6;
+
+    /* Semantic */
+    --c-success: #34d399;
+    --c-warning: #fbbf24;
+    --c-error: #f87171;
+
+    /* Neutral — charcoal / ink */
+    --c-ink-0: #05060a;
+    --c-ink-50: #0a0c14;
+    --c-ink-100: #0e1119;
+    --c-ink-200: #151926;
+    --c-ink-300: #1e2433;
+    --c-ink-400: #2d3548;
+    --c-ink-500: #475569;
+    --c-ink-600: #64748b;
+
+    --font-display: 'Cairo', 'Tajawal', sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+    --font-mono: 'IBM Plex Sans Arabic', monospace;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--c-ink-0);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--c-ink-0);
+    color: #e2e8f0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+    color: #ecfeff;
+  }
+
+  /* Custom scrollbar — thin, cinematic */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--c-ink-0);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--c-primary-600), var(--c-primary-800, #155e75));
+    border-radius: 99px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* ==========================================================
+     PAGE IDENTITY THEMES
+     Wrapping a page's root element in one of these classes re-tints
+     every shared glow/gradient/badge utility below (.text-luminous,
+     .eyebrow, .chapter-dot, .glow-ring, .glass-strong) to that page's
+     own color — no text, copy, or layout is touched, only hue.
+     ========================================================== */
+  .theme-teal {
+    --c-primary-300: #67e8f9; --c-primary-400: #22d3ee; --c-primary-500: #06b6d4;
+    --c-primary-rgb: 34, 211, 238; --c-primary-soft-rgb: 103, 232, 249;
+  }
+  .theme-rose {
+    --c-primary-300: #fda4af; --c-primary-400: #fb7185; --c-primary-500: #e11d48;
+    --c-primary-rgb: 251, 113, 133; --c-primary-soft-rgb: 253, 164, 175;
+  }
+  .theme-violet {
+    --c-primary-300: #c4b5fd; --c-primary-400: #a78bfa; --c-primary-500: #7c3aed;
+    --c-primary-rgb: 167, 139, 250; --c-primary-soft-rgb: 196, 181, 253;
+  }
+  .theme-sky {
+    --c-primary-300: #7dd3fc; --c-primary-400: #38bdf8; --c-primary-500: #0284c7;
+    --c-primary-rgb: 56, 189, 248; --c-primary-soft-rgb: 125, 211, 252;
+  }
+  .theme-amber {
+    --c-primary-300: #fcd34d; --c-primary-400: #fbbf24; --c-primary-500: #d97706;
+    --c-primary-rgb: 251, 191, 36; --c-primary-soft-rgb: 252, 211, 77;
+  }
+  .theme-orange {
+    --c-primary-300: #fdba74; --c-primary-400: #fb923c; --c-primary-500: #ea580c;
+    --c-primary-rgb: 251, 146, 60; --c-primary-soft-rgb: 253, 186, 116;
+  }
+  .theme-emerald {
+    --c-primary-300: #6ee7b7; --c-primary-400: #34d399; --c-primary-500: #059669;
+    --c-primary-rgb: 52, 211, 153; --c-primary-soft-rgb: 110, 231, 183;
+  }
+  .theme-indigo {
+    --c-primary-300: #a5b4fc; --c-primary-400: #818cf8; --c-primary-500: #4f46e5;
+    --c-primary-rgb: 129, 140, 248; --c-primary-soft-rgb: 165, 180, 252;
+  }
+  .theme-blue {
+    --c-primary-300: #93c5fd; --c-primary-400: #60a5fa; --c-primary-500: #2563eb;
+    --c-primary-rgb: 96, 165, 250; --c-primary-soft-rgb: 147, 197, 253;
+  }
+}
+
+@layer components {
+  /* Glass surface */
+  .glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--c-primary-rgb), 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid rgba(var(--c-primary-rgb), 0.12);
+  }
+
+  /* Luminous text */
+  .text-luminous {
+    color: var(--c-primary-300);
+    text-shadow: 0 0 24px rgba(var(--c-primary-rgb), 0.35);
+  }
+
+  .text-luminous-soft {
+    color: var(--c-primary-200);
+    text-shadow: 0 0 18px rgba(var(--c-primary-soft-rgb), 0.25);
+  }
+
+  /* Gradient text — each follows the page theme automatically via
+     color-mix, so a single class works across every .theme-* page. */
+  .text-gradient-teal {
+    background: linear-gradient(
+      135deg,
+      #ffffff 0%,
+      var(--c-primary-300) 40%,
+      var(--c-primary-500) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Eyebrow / micro-label */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--c-primary-400);
+    opacity: 0.85;
+  }
+
+  /* Chapter indicator dot */
+  .chapter-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--c-primary-400);
+    box-shadow: 0 0 10px rgba(var(--c-primary-rgb), 0.6);
+  }
+
+  /* Vignette overlay */
+  .vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      rgba(5, 6, 10, 0.5) 80%,
+      rgba(5, 6, 10, 0.9) 100%
+    );
+  }
+
+  /* Grain texture */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* Glow ring */
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(var(--c-primary-rgb), 0.2),
+      0 0 40px rgba(var(--c-primary-rgb), 0.12),
+      inset 0 0 20px rgba(var(--c-primary-rgb), 0.04);
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Reveal-on-scroll base */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.12s; }
+  .reveal-delay-2 { transition-delay: 0.24s; }
+  .reveal-delay-3 { transition-delay: 0.36s; }
+  .reveal-delay-4 { transition-delay: 0.48s; }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+/* ===== Keyframe animations ===== */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-12px) translateX(4px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes drift-line {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.animate-float-soft { animation: float-soft 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-scale-in { animation: scale-in 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-breathe { animation: breathe 4s ease-in-out infinite; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
